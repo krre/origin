@@ -64,5 +64,5 @@ private:
     OctreeEditor* m_octreeEditor = nullptr;
     Camera m_camera;
     QVector3D m_backgroundColor = QVector3D(0.77, 0.83, 0.83);
-    QVector<LineVertex> m_lines;
+    QList<LineVertex> m_lines;
 };

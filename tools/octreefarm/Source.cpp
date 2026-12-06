@@ -23,9 +23,9 @@ QString Source::serialize() {
     return QString(doc.toJson());
 }
 
-QVector<uint32_t> Source::binary() {
+QList<uint32_t> Source::binary() {
 //    std::shared_ptr<std::vector<uint32_t>> dataStd = Origin::Utils::jsonToBinary(root);
-//    QVector<uint32_t>* data = new QVector<uint32_t>(QVector<uint32_t>::fromStdVector(*dataStd));
+//    QList<uint32_t>* data = new QList<uint32_t>(QList<uint32_t>::fromStdVector(*dataStd));
 
 #if 0
     for (auto value: *data) {
@@ -33,16 +33,16 @@ QVector<uint32_t> Source::binary() {
     }
 #endif
 
-//    return QVector<uint32_t>(data);
-    return QVector<uint32_t>();
+//    return QList<uint32_t>(data);
+    return QList<uint32_t>();
 }
 
-bool Source::changeNodeColor(const QVector<Node>& selection, const QColor& color) {
+bool Source::changeNodeColor(const QList<Node>& selection, const QColor& color) {
     if (!selection.count()) return false;
 
     for (int i = 0; i < selection.count(); i++) {
         Node node = selection.at(i);
-        QVector<int> path = posToPath(node.pos, node.scale);
+        QList<int> path = posToPath(node.pos, node.scale);
         QJsonObject currentNode = findNode(path, path.count() - 1);
         currentNode["color"] = color.name(QColor::HexArgb);
     }
@@ -51,19 +51,19 @@ bool Source::changeNodeColor(const QVector<Node>& selection, const QColor& color
 }
 
 bool Source::changeNodeColor(const Node& node) {
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
     QJsonObject currentNode = findNode(path, path.count() - 1);
     currentNode["color"] = QColor(node.color).name(QColor::HexArgb);
 
     return true;
 }
 
-bool Source::deleteNode(const QVector<Node>& selection) {
+bool Source::deleteNode(const QList<Node>& selection) {
     if (!selection.count()) return false;
 
     for (int i = 0; i < selection.count(); i++) {
         Node node = selection.at(i);
-        QVector<int> path = posToPath(node.pos, node.scale);
+        QList<int> path = posToPath(node.pos, node.scale);
         QJsonObject parentNode;
 
         if (path.count() == 1) {
@@ -80,7 +80,7 @@ bool Source::deleteNode(const QVector<Node>& selection) {
 }
 
 bool Source::deleteNode(const Node& node) {
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
     QJsonObject parentNode;
 
     if (path.count() == 1) {
@@ -95,12 +95,12 @@ bool Source::deleteNode(const Node& node) {
     return true;
 }
 
-bool Source::splitNode(const QVector<Node>& selection) {
+bool Source::splitNode(const QList<Node>& selection) {
     if (!selection.count()) return false;
 
     for (int i = 0; i < selection.count(); i++) {
         Node node = selection.at(i);
-        QVector<int> path = posToPath(node.pos, node.scale);
+        QList<int> path = posToPath(node.pos, node.scale);
         QJsonObject parentNode;
 
         if (path.count() == 1) {
@@ -122,11 +122,11 @@ bool Source::splitNode(const QVector<Node>& selection) {
     return true;
 }
 
-bool Source::mergeNode(const QVector<Node>& selection, Node& newNode, QVector<Node>& mergedNodes) {
+bool Source::mergeNode(const QList<Node>& selection, Node& newNode, QList<Node>& mergedNodes) {
     if (!selection.count()) return false;
 
     Node node = selection.at(0);
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
 
     if (path.count() > 1) {
         int parentIndex = path.count() - 2;
@@ -159,7 +159,7 @@ bool Source::mergeNode(const QVector<Node>& selection, Node& newNode, QVector<No
 }
 
 bool Source::mergeNode(const Node& node) {
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
 
     if (path.count() > 0) {
         int currentIndex = path.count() - 1;
@@ -171,11 +171,11 @@ bool Source::mergeNode(const Node& node) {
     }
 }
 
-bool Source::addNode(const QVector<Node>& selection, bool back, Node& newNode) {
+bool Source::addNode(const QList<Node>& selection, bool back, Node& newNode) {
     if (!selection.count()) return false;
 
     Node node = selection.at(0);
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
     QJsonObject parentNode;
 
     if (path.count() == 1) {
@@ -220,7 +220,7 @@ bool Source::addNode(const QVector<Node>& selection, bool back, Node& newNode) {
 }
 
 bool Source::addNode(const Node& node) {
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
     QJsonObject parentNode;
 
     if (path.count() == 1) {
@@ -240,12 +240,12 @@ bool Source::addNode(const Node& node) {
 }
 
 void Source::createChildren(const Node& node) {
-    QVector<int> path = posToPath(node.pos, node.scale);
+    QList<int> path = posToPath(node.pos, node.scale);
     QJsonObject jNode = findNode(path, path.count() - 1);
     jNode["children"] = QJsonObject();
 }
 
-QJsonObject Source::findNode(const QVector<int>& path, int index) {
+QJsonObject Source::findNode(const QList<int>& path, int index) {
     QJsonObject node = m_root;
 
     for (int i = 0; i <= index; i++) {
@@ -258,8 +258,8 @@ QJsonObject Source::findNode(const QVector<int>& path, int index) {
     return node;
 }
 
-QVector<int> Source::posToPath(const glm::vec3& pos, int scale) {
-    QVector<int> path;
+QList<int> Source::posToPath(const glm::vec3& pos, int scale) {
+    QList<int> path;
     int s_max = 23; // from Voxel.frag
 //    std::bitset<32> bitsX(Origin::Utils::floatToUint(pos.x));
 //    std::bitset<32> bitsY(Origin::Utils::floatToUint(pos.y));
@@ -276,7 +276,7 @@ QVector<int> Source::posToPath(const glm::vec3& pos, int scale) {
     return path;
 }
 
-glm::vec3 Source::pathToPos(const QVector<int> path) {
+glm::vec3 Source::pathToPos(const QList<int> path) {
     glm::vec3 pos = glm::vec3(1.0);
     int s_max = 23; // from Voxel.frag
     int i = s_max - 1;

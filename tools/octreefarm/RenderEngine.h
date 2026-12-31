@@ -67,7 +67,7 @@ private:
     void recordDraw(VkCommandBuffer commandBuffer, VkPipeline pipeline, VkDescriptorSet descriptorSet,
                     VkBuffer vertexBuffer, uint32_t vertexCount) const;
 
-    QVulkanWindow* m_window;
+    QVulkanWindow* m_window = nullptr;
     VkDevice m_device = VK_NULL_HANDLE;
     VkPhysicalDevice m_physicalDevice = VK_NULL_HANDLE;
     QVulkanDeviceFunctions* m_deviceFunctions = nullptr;
